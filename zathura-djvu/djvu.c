@@ -311,39 +311,6 @@ char* djvu_page_get_text(zathura_page_t* page, void* UNUSED(data), zathura_recta
     goto error_ret;
   }
 
-  double tmp         = 0;
-  double page_height = zathura_page_get_height(page);
-  double page_width  = zathura_page_get_width(page);
-
-  switch (zathura_document_get_rotation(document)) {
-  case 90:
-    tmp          = rectangle.x1;
-    rectangle.x1 = rectangle.y1;
-    rectangle.y1 = tmp;
-    tmp          = rectangle.x2;
-    rectangle.x2 = rectangle.y2;
-    rectangle.y2 = tmp;
-    break;
-  case 180:
-    tmp          = rectangle.x1;
-    rectangle.x1 = (page_width - rectangle.x2);
-    rectangle.x2 = (page_width - tmp);
-    break;
-  case 270:
-    tmp          = rectangle.y2;
-    rectangle.y2 = (page_height - rectangle.x1);
-    rectangle.x1 = (page_width - tmp);
-    tmp          = rectangle.y1;
-    rectangle.y1 = (page_height - rectangle.x2);
-    rectangle.x2 = (page_width - tmp);
-    break;
-  default:
-    tmp          = rectangle.y1;
-    rectangle.y1 = (page_height - rectangle.y2);
-    rectangle.y2 = (page_height - tmp);
-    break;
-  }
-
   /* adjust to scale */
   rectangle.x1 /= ZATHURA_DJVU_SCALE;
   rectangle.x2 /= ZATHURA_DJVU_SCALE;
