@@ -1,5 +1,5 @@
 project('zathura-djvu', 'c',
-  version: '2026.07.18',
+  version: '2026.12.22',
   meson_version: '>=0.61',
   default_options: ['c_std=c23', 'warning_level=3']
 )
@@ -13,7 +13,7 @@ desktopdir = join_paths(datadir, 'applications')
 metainfodir = join_paths(datadir, 'metainfo')
 
 # required dependencies
-zathura = dependency('zathura', version: '>=2026.07.18')
+zathura = dependency('zathura', version: '>=2026.12.22')
 girara = dependency('girara')
 cairo = dependency('cairo')
 djvu = dependency('ddjvuapi')
